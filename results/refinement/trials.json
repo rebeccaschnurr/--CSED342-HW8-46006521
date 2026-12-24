@@ -1,0 +1,428 @@
+[
+  {
+    "name": "mean-1",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.0,
+      "cache_depth": 0
+    },
+    "parameters": 4902400,
+    "fit": null,
+    "nll": 2.101919452955849,
+    "perplexity": 8.18185954448236,
+    "nll_sum": 236451.2250213623,
+    "bits_per_byte": 1.301499829267272,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "mean-4",
+    "steps": [
+      4700,
+      4800,
+      4900,
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 4,
+      "temperature": 1.0,
+      "cache_depth": 0
+    },
+    "parameters": 4902400,
+    "fit": null,
+    "nll": 2.101920998326528,
+    "perplexity": 8.181872188497971,
+    "nll_sum": 236451.3988647461,
+    "bits_per_byte": 1.301500786154403,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "mean-10",
+    "steps": [
+      4100,
+      4200,
+      4300,
+      4400,
+      4500,
+      4600,
+      4700,
+      4800,
+      4900,
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 10,
+      "temperature": 1.0,
+      "cache_depth": 0
+    },
+    "parameters": 4902400,
+    "fit": null,
+    "nll": 2.1084192680604468,
+    "perplexity": 8.235213325751022,
+    "nll_sum": 237182.40872192383,
+    "bits_per_byte": 1.3055244878891838,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-1",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.0,
+      "cache_depth": 1
+    },
+    "parameters": 4902401,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0991997073112154,
+    "perplexity": 8.159637200880617,
+    "nll_sum": 236145.27267456055,
+    "bits_per_byte": 1.2998157740161713,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-2",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.0,
+      "cache_depth": 2
+    },
+    "parameters": 4902402,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0759119723536705,
+    "perplexity": 7.971813218253047,
+    "nll_sum": 233525.56550598145,
+    "bits_per_byte": 1.2853961048758322,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.0,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0624117862320634,
+    "perplexity": 7.864915449516604,
+    "nll_sum": 232006.88906860352,
+    "bits_per_byte": 1.2770368454819294,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=0.9",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 0.9,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.080010846372585,
+    "perplexity": 8.004555734219382,
+    "nll_sum": 233986.6601409912,
+    "bits_per_byte": 1.287934110710596,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=0.95",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 0.95,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.067577557554753,
+    "perplexity": 7.90564892352537,
+    "nll_sum": 232588.00218200684,
+    "bits_per_byte": 1.2802354697132527,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=0.975",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 0.975,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.064152706187916,
+    "perplexity": 7.878619563195047,
+    "nll_sum": 232202.73037719727,
+    "bits_per_byte": 1.2781148159161078,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=1.025",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.025,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0622376156454334,
+    "perplexity": 7.863545731864692,
+    "nll_sum": 231987.29609680176,
+    "bits_per_byte": 1.276928999775262,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=1.05",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.05,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0635236513403457,
+    "perplexity": 7.873665037864123,
+    "nll_sum": 232131.9661102295,
+    "bits_per_byte": 1.277725307757,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  },
+  {
+    "name": "cache-4 T=1.1",
+    "steps": [
+      5000
+    ],
+    "config": {
+      "vocab_size": 512,
+      "block_size": 128,
+      "n_layer": 6,
+      "n_head": 8,
+      "n_embd": 256,
+      "dropout": 0.1,
+      "window": 1,
+      "temperature": 1.1,
+      "cache_depth": 4
+    },
+    "parameters": 4902404,
+    "fit": {
+      "train_targets": 32768,
+      "initial_nll": 2.050802707672119,
+      "final_nll": 2.0096182823181152,
+      "coefficients": [
+        0.07383798807859421,
+        0.9670711159706116,
+        1.519538164138794,
+        0.63651442527771
+      ]
+    },
+    "nll": 2.0700965662896023,
+    "perplexity": 7.925588425564601,
+    "nll_sum": 232871.3730316162,
+    "bits_per_byte": 1.2817952295002981,
+    "n_tokens": 112493,
+    "n_scored_bytes": 262103,
+    "block_size": 128,
+    "evaluation_scheme": "disjoint_predictions_block_reset_v1"
+  }
+]

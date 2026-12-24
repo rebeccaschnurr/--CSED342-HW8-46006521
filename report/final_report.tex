@@ -1,0 +1,65 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+\large\textbf{CSED342 Assignment 8 -- GPT Language Model}
+\end{center}
+\section*{1. Understanding the Transformer}
+\textbf{1a. Self-attention}
+
+In the sentence “The puppy slept because it was tired”, the model needs to work out what “it” refers to. The query describes what information the token needs. The keys help it find relevant tokens, such as “puppy”. The values carry the information that the model combines.
+\[
+\mathrm{Attention}(Q,K,V)=
+\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V
+\]
+The dot products compare each query with the keys. Dividing by the square root of the key dimension keeps the scores from getting too large. The mask $M$ adds $-\infty$ to future positions and zero elsewhere. Softmax turns each row into weights that sum to one. The output is a weighted sum of the values.
+
+\textbf{1b. Multi-head and masked attention}
+
+Several heads can focus on different relationships at the same time. One might connect a pronoun to a noun while another focuses on nearby words. The model combines their outputs.
+
+For “I like cats”, the first token sees only “I”. The second sees “I like” and the third sees all three tokens. At “like”, the model has to predict “cats”. Allowing it to see “cats” would give away the answer during training.
+
+\textbf{1c. Position and text generation}
+
+“Dogs chase cats” and “Cats chase dogs” contain the same words but mean different things. Adding a learned position vector to each token embedding gives the model information about word order.
+
+The final linear layer maps each hidden vector to 512 vocabulary scores. The model uses the scores at the last position to choose the next token, appends it to the prompt and repeats. It uses at most the latest 128 tokens as input.
+
+\section*{2A. Implementation}
+The model passes the combined embeddings through six Transformer blocks. Each block uses eight attention heads. After attention and again after the feedforward layer, it adds the input of the layer to its output and applies layer normalization. The data loader already shifts the targets by one token, so the loss compares the logits directly with these targets using cross-entropy. All eight provided tests passed.
+\newpage
+\section*{2B. Training and results}
+The model trained on TinyStories for 5,000 steps with 16 sequences of 128 tokens per batch. The run used Python 3.12 on a CPU because no GPU was available. The checkpoint at step 5,000 had the lowest validation loss. The table compares this baseline with the best variant from Problem 3. Lower perplexity (PPL) means better next-token predictions.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Model & Validation PPL & Test PPL & Parameters\\\hline
+Baseline & 8.1819 & 8.0597 & 4,902,400\\
+Improved & 7.8635 & 7.7459 & 4,902,404\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{Generated text from the baseline}
+
+\begin{quote}\small
+Once upon a time, there was a little girl named Timmy. Timmy loved going with her toys in the toyard. One day, Timmy's mommy zased her hands and said to the sky.
+
+"Hello, you can I have dirt. What are your hot?" her mom said, "I will be careful. They are not teasty. You will not go to the park. We too, Sat are bad. And you d
+\end{quote}
+
+The opening sounds like a children's story and the model remembers Timmy's name. The dialogue is harder to follow. The mother suddenly talks about dirt and the park, and the model makes up words like “toyard”. The sample stops in the middle of a sentence at the generation limit.
+
+\section*{3. Further improvements}
+\textbf{Averaging checkpoints.} The idea was to reduce the effect of individual training updates. Averaging the last four checkpoints that set a new validation record gave almost the same validation PPL as the baseline. Averaging ten made it worse (8.2352), so the single best checkpoint was kept.
+
+\textbf{Repeated phrases.} Names and phrases often repeat in a story. Four extra weights learned from 32,768 training targets adjust each token's score based on how often it appeared earlier, either alone or after the same one, two or three tokens. Counting tokens alone gave a validation PPL of 8.1596. Including pairs lowered it to 7.9718 and using all four counts lowered it to 7.8649.
+
+\textbf{Temperature.} Dividing the scores by 1.025 made the probabilities slightly less concentrated and gave the best validation PPL of 7.8635. Most of the gain came from repeated phrases. Predictions got worse for tokens new to the current block, but the improvement on repeated pairs outweighed this. Overall, test PPL fell by 3.89\%.
+
+{\footnotesize An AI assistant implemented the code, ran the experiments and drafted this report. Sources are listed in the project README.}
+\end{document}

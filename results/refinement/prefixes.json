@@ -1,0 +1,20 @@
+[
+  {
+    "group": "new token",
+    "n": 66990,
+    "baseline_nll": 2.270098727226296,
+    "refined_nll": 2.321506590631067
+  },
+  {
+    "group": "token only",
+    "n": 32357,
+    "baseline_nll": 1.9163675000300135,
+    "refined_nll": 1.9377950494939054
+  },
+  {
+    "group": "repeated pair",
+    "n": 13146,
+    "baseline_nll": 1.701613205758848,
+    "refined_nll": 1.0473402560643357
+  }
+]

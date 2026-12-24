@@ -12,15 +12,43 @@ Implement a small GPT language model based on a decoder-only Transformer. Proble
 
 ## Results
 
-Complete this table after training the baseline model (Problem 2). Include the same table in your report.
+Python 3.12.16 and PyTorch 2.16.0+cpu. The run used a CPU because no GPU was available. Validation selected step 5,000 of 5,000.
 
 | Model | Validation PPL ↓ | Test PPL ↓ | Parameters |
 | :--- | ---: | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.1819 | 8.0597 | 4,902,400 |
 
-**Report:** [Final report PDF](report/final_report.pdf) (create the `report/` directory yourself).
+**Report:** [Final report PDF](report/final_report.pdf).
 
 **Best checkpoint:** [best.pt](runs/baseline/best.pt)
+
+### Reproducing the submitted experiments
+
+**Problem 3.** Selected `cache-4 T=1.025` by validation NLL. Validation PPL 7.8635, test PPL 7.7459, 4,902,404 parameters. See [trial metrics](results/refinement/trials.json) and [prefix analysis](results/refinement/prefixes.json). The two checkpoints are in `runs/baseline/best.pt` and `runs/refinement/best.pt`. Both load with the supplied evaluator.
+
+To evaluate the existing checkpoints, run the evaluation and sampling lines below. For a full rerun, start with a clean working copy **without** existing run folders. Preserve the submitted checkpoints separately. Use Python 3.12 and install the provided requirements. Start `python capture.py` in a separate terminal before the first record at step 3,500. That process creates hard links to successive validation records on the same filesystem and exits when training completes. Allow it to finish before starting `refine.py`.
+
+```sh
+python -m unittest discover -s tests -v
+python -m unittest test_refinement -v
+python train.py --out runs/baseline --device auto --threads 6
+python evaluate.py --checkpoint runs/baseline/best.pt --split val
+python evaluate.py --checkpoint runs/baseline/best.pt --split test
+python sample.py --checkpoint runs/baseline/best.pt --prompt "Once upon a time"
+python refine.py
+python evaluate.py --module model_refined --checkpoint runs/refinement/best.pt --split val --threads 4
+python evaluate.py --module model_refined --checkpoint runs/refinement/best.pt --split test --threads 4
+python sample.py --module model_refined --checkpoint runs/refinement/best.pt --prompt "Once upon a time"
+python analyze_prefixes.py
+```
+
+The refinement reuses only weights trained in this run. The sweep varies checkpoint averaging, within-prefix recurrence and temperature. All fitted coefficients use training tokens. The validation split selects hyperparameters. The optional starter example in section 4 describes training from scratch and is superseded by the reproduction steps above. The report discloses AI assistance.
+
+### Sources for the optional experiments
+
+- Izmailov et al. (2018). [Averaging Weights Leads to Wider Optima and Better Generalization](https://arxiv.org/abs/1803.05407).
+- Grave, Joulin and Usunier (2016). [Improving Neural Language Models with a Continuous Cache](https://arxiv.org/abs/1612.04426). The implementation uses exact token counts within each block.
+- Guo et al. (2017). [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599).
 
 ### PPL (Perplexity)
 
@@ -133,8 +161,19 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] |
-| Your experiment | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.1819 | 4,902,400 |
+| mean-1 | 8.1819 | 4,902,400 |
+| mean-4 | 8.1819 | 4,902,400 |
+| mean-10 | 8.2352 | 4,902,400 |
+| cache-1 | 8.1596 | 4,902,401 |
+| cache-2 | 7.9718 | 4,902,402 |
+| cache-4 | 7.8649 | 4,902,404 |
+| cache-4 T=0.9 | 8.0046 | 4,902,404 |
+| cache-4 T=0.95 | 7.9056 | 4,902,404 |
+| cache-4 T=0.975 | 7.8786 | 4,902,404 |
+| cache-4 T=1.025 | 7.8635 | 4,902,404 |
+| cache-4 T=1.05 | 7.8737 | 4,902,404 |
+| cache-4 T=1.1 | 7.9256 | 4,902,404 |
 
 Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
 
